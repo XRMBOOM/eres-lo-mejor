@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia 💛</title>
+
+<style>
+body{
+    margin:0;
+    background: linear-gradient(to bottom, #e6ccb2, #b08968);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family: 'Georgia', serif;
+}
+
+/* TV */
+.tv{
+    width:90%;
+    max-width:520px;
+    background:#5a3e2b;
+    border-radius:40px;
+    padding:25px;
+    position:relative;
+    box-shadow:15px 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Patas */
+.tv::after, .tv::before{
+    content:"";
+    position:absolute;
+    bottom:-40px;
+    width:60px;
+    height:40px;
+    background:#3e2723;
+}
+.tv::before{ left:40px; transform:skew(-20deg); }
+.tv::after{ right:40px; transform:skew(20deg); }
+
+/* Pantalla */
+.screen{
+    background:#f5e6d3;
+    border-radius:20px;
+    height:320px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Efecto CRT */
+.screen::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.05),
+        rgba(0,0,0,0.05) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+    pointer-events:none;
+}
+
+/* Ruido película vieja */
+.grain{
+    position:absolute;
+    width:200%;
+    height:200%;
+    background-image:url("https://i.imgur.com/8KQ8J5G.png");
+    opacity:0.05;
+    animation:grain 0.8s steps(10) infinite;
+    pointer-events:none;
+}
+
+@keyframes grain{
+    0%,100%{ transform:translate(0,0); }
+    20%{ transform:translate(-5%,5%); }
+    40%{ transform:translate(-5%,-5%); }
+    60%{ transform:translate(5%,5%); }
+    80%{ transform:translate(5%,-5%); }
+}
+
+/* Mensaje romántico */
+.message{
+    text-align:center;
+    padding:20px;
+    color:#5a3e2b;
+    font-size:18px;
+}
+
+/* Botón */
+#playButton{
+    padding:15px 30px;
+    background:#7f5539;
+    color:white;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+#playButton:hover{
+    background:#5a3e2b;
+}
+
+/* Carrusel */
+.carousel img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:none;
+}
+
+/* Efecto encendido */
+.turn-on{
+    animation:powerOn 0.8s ease-in-out forwards;
+}
+
+@keyframes powerOn{
+    0%{ transform:scaleY(0); background:black; }
+    40%{ transform:scaleY(0.05); }
+    100%{ transform:scaleY(1); }
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .screen{
+        height:250px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="tv">
+    <div class="screen" id="screen">
+        <div class="grain"></div>
+
+        <div class="message" id="message">
+            💛 Para la mujer más hermosa de mi vida 💛 <br><br>
+            Cada momento contigo es mi recuerdo favorito.  
+            Presiona play y revive nuestra historia...
+            <br>
+            <button id="playButton">▶ PLAY</button>
+        </div>
+
+        <div class="carousel">
+            <img src="imagenes/foto1.JPEG">
+            <img src="imagenes/foto2.JPEG">
+            <img src="imagenes/foto3.JPEG">
+            <img src="imagenes/foto4.JPEG">
+            <img src="imagenes/foto5.JPEG">
+            <img src="imagenes/foto6.JPEG">
+            <img src="imagenes/foto7.JPEG">
+        </div>
+
+    </div>
+</div>
+
+<audio id="music" src="contigo.mp3"></audio>
+
+<script>
+const playButton = document.getElementById("playButton");
+const message = document.getElementById("message");
+const screen = document.getElementById("screen");
+const images = document.querySelectorAll(".carousel img");
+const music = document.getElementById("music");
+
+let current = 0;
+
+playButton.addEventListener("click", () => {
+
+    message.style.display = "none";
+    screen.classList.add("turn-on");
+
+    setTimeout(()=>{
+        images[0].style.display="block";
+        music.play();
+
+        setInterval(()=>{
+            images[current].style.display="none";
+            current=(current+1)%images.length;
+            images[current].style.display="block";
+        },3000);
+
+    },800);
+});
+</script>
+
+</body>
+</html>
